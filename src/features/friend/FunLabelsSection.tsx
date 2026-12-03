@@ -1,3 +1,4 @@
+import { isHttpMode } from '@lib/supabase'
 import { useEffect, useState } from 'react'
 import { Button, Chip } from '@components/ui/Button'
 import { Card, CardHead } from '@components/ui/Card'
@@ -10,7 +11,7 @@ import { fetchFunLabels, generateFunLabels, setUserMbti, type FunLabels } from '
  *  mock 模式：不显示（P2 占位符）。
  */
 export function FunLabelsSection() {
-  const httpMode = import.meta.env.VITE_API_MODE === 'http'
+  const httpMode = isHttpMode
   const [funLabels, setFunLabels] = useState<FunLabels | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)

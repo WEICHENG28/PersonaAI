@@ -8,6 +8,7 @@ import { isAdminRequest } from './lib/adminAuth.js'
 import { deepHealth } from './health.js'
 import { adminRoutes } from './routes/admin.js'
 import { rateLimitMiddleware } from './lib/rateLimit.js'
+import { corsMiddleware } from './lib/cors.js'
 import { BlockedContentError } from './lib/moderation.js'
 import { UsageLimitError } from './social/usage.js'
 import { SafetyError } from './social/safety.js'
@@ -16,6 +17,9 @@ import { recordError } from './lib/alerts.js'
 import { z } from 'zod'
 
 export const app = new Hono().basePath('/api')
+
+// 跨網域預檢先回應，避免進入頻率限制計數。
+app.use('*', corsMiddleware())
 
 // 防濫用：頻率限制（server/lib/rateLimit.ts 的規則）
 app.use('*', rateLimitMiddleware())

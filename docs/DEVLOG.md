@@ -1013,6 +1013,14 @@
 
 ## C：分身與大廳線（Jerry）
 
+### 2026-12-03｜QM1 QMuse 部署前調整｜Jerry（Codex 協助）｜分支 c/QM1-qmuse-deploy｜Closes #160
+- **做了什麼**：集中前端公開設定與驗證，六處 fetch 加 API 網址前綴；App 改預設匯出並承接 CSS、錯誤回報與單次 router 建立，可切換 hash 路由。新增後端 CORS 精確白名單，放在頻率限制前。
+- **為什麼這樣做**：支援 QMuse 前端與外部 HTTPS 後端；未設定新變數時保留 mock、相對 API 路徑、browser 路由與不加 CORS 標頭的原行為。
+- **改了哪些檔案**：src/config/public.ts、App.tsx、main.tsx、lib/supabase.ts、lib/api/{account,friend,social,twin}.ts、lib/errorReport.ts、三個 friend 頁面的模式判斷、vite-env.d.ts、server/lib/cors.ts、server/app.ts、.env.example、tests/twin/qm1-{public-config,cors}.test.ts、本紀錄（共用檔由任務卡授權）。
+- **驗證**：新增 36 項測試與完整 94 檔／1,140 項測試通過；預設與 QMuse 測試設定建置成功，產物包含測試 API 網址，已重建回預設版。設定集中與六處 fetch 檢查通過；唯讀程式審查無待修項目。完整指令與輸出記錄於 .local/reports/QM1.md。
+- **踩到的坑／注意事項**：卡片漏列 social.ts 既有的 VITE_API_MODE 讀取，Jerry 明確授權只額外改該行與 import。系統 bash 指向不可用 WSL，改用 Git Bash；進度腳本已指派 Issue 並留言，但找不到「PersonaAI 進度」看板，需人工確認狀態。建置有既有模組同時靜態／動態匯入及 chunk 大小警告，未擴大修改。
+- **還沒做完／待辦**：PR 保持 Draft 交 Claude 審查；未部署或匯入 QMuse，未呼叫真實 LLM、寫入 Supabase、啟動 worker／seed 或新增套件。
+
 ### 2026-11-07｜L-3 分身背景工作與守門重用檔案｜AI 協助｜分支 opt/L-3-twin-background
 - **做了什麼**：routes/twin 的本人發言後異常檢查改 runInBackground；種子自動回應使用 scheduleInBackground。延遲與 callback 共用同一個交給 waitUntil 的 Promise，callback 可回 Promise，必須 await 完成後才 resolve；同步 throw／非同步 reject 用固定警告後安全結束。
 - **為什麼這樣做**：Vercel 回覆後可能凍結裸 void／setTimeout 工作。計畫的 try run finally 範例會提早 resolve，依使用者明確指示改 await。requestHuman 原本的排程 callback 也會丟棄 respond 的 Promise，這次一併最小修改回傳它，才能追蹤完整生命週期。

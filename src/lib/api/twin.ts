@@ -1,3 +1,4 @@
+import { apiUrl } from '../../config/public'
 /**
  * C 线前端 API（docs/10 §3）。拥有者：C。
  * http 模式：打 /api（带 Supabase JWT）＋订阅 messages 的 Realtime。
@@ -334,7 +335,7 @@ async function request<T>(method: 'GET' | 'POST', path: string, body?: unknown):
   if (body) headers['content-type'] = 'application/json'
   let res: Response
   try {
-    res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+    res = await fetch(apiUrl(path), { method, headers, body: body ? JSON.stringify(body) : undefined })
   } catch {
     throw new TwinApiError('连不上服务器，请确认后端有在运行', 0)
   }

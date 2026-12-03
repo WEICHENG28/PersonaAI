@@ -1,3 +1,4 @@
+import { isHttpMode } from '@lib/supabase'
 import { useEffect, useRef, useState } from 'react'
 import { Button, Chip } from '@components/ui/Button'
 import { Card, CardHead } from '@components/ui/Card'
@@ -9,7 +10,7 @@ import { loadMemoryRows, memoryListView, performMemoryAction, applyMemoryChange,
 /** 原有记忆列表样式：HTTP 读后端；mock 仍读 store。 */
 export function MemoriesSection() {
   const s = useDemoStore()
-  const httpMode = import.meta.env.VITE_API_MODE === 'http'
+  const httpMode = isHttpMode
   const [loaded, setLoaded] = useState<MemoryLoadResult | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [editDrafts, setEditDrafts] = useState<Record<string, string>>({})
