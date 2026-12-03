@@ -1,5 +1,6 @@
+import { apiUrl } from '../../config/public'
 // B 線的前端 API（docs/10 第 3 節）。VITE_API_MODE=http 打後端 /api，其他情況用本機 mock。擁有者：B。
-import { supabase } from '../supabase'
+import { supabase, isHttpMode } from '../supabase'
 
 export type TaskPurpose = 'friend' | 'study' | 'sport' | 'hobby'
 export type TaskStatus = 'pending_confirm' | 'running' | 'done' | 'paused' | 'failed' | 'cancelled'
@@ -41,7 +42,7 @@ export function describeDone(task: TaskView): string {
 /** 失敗時丟出的錯誤，message 是可以直接給用戶看的中文。 */
 export class ApiError extends Error {}
 
-const useHttp = import.meta.env.VITE_API_MODE === 'http'
+const useHttp = isHttpMode
 
 /** http 模式才有真的歷史資料；mock 模式頁面用 demo store。 */
 export const historyFromApi = useHttp
@@ -276,7 +277,7 @@ async function request<T>(method: 'GET' | 'POST', path: string, body?: unknown):
   if (body) headers['content-type'] = 'application/json'
   let res: Response
   try {
-    res = await fetch(path, {
+    res = await fetch(apiUrl(path), {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,

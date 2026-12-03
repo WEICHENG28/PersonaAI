@@ -1,3 +1,4 @@
+import { apiUrl } from '../../config/public'
 /**
  * A 线 API 层（docs/10 §3）：同一函数依 VITE_API_MODE 回传 mock 或打 /api。
  * A0b 先接：登录/注册/登出 + profile/init。
@@ -60,7 +61,7 @@ export async function initProfile(): Promise<void> {
   const { data } = await supabase.auth.getSession()
   const token = data.session?.access_token
   if (!token) return
-  const res = await fetch('/api/profile/init', {
+  const res = await fetch(apiUrl('/api/profile/init'), {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
   })
@@ -88,7 +89,7 @@ export interface ShareableInput {
 async function apiCall<T>(path: string, init?: RequestInit): Promise<T> {
   const { data } = await supabase.auth.getSession()
   const token = data.session?.access_token
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     ...init,
     headers: {
       Authorization: token ? `Bearer ${token}` : '',

@@ -1,3 +1,4 @@
+import { isHttpMode } from '@lib/supabase'
 import { MemoriesSection } from './MemoriesSection'
 import { FunLabelsSection } from './FunLabelsSection'
 import { useEffect, useState } from 'react'
@@ -29,7 +30,7 @@ export function ProfilePage() {
 
 /** http 模式与否在模块加载时固定（跟 LoginPage 一致的判断方式）。 */
 function isHttpModeCached() {
-  return import.meta.env.VITE_API_MODE === 'http'
+  return isHttpMode
 }
 
 // ───────────────────────── http 模式 ─────────────────────────

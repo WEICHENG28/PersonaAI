@@ -1,3 +1,4 @@
+import { apiUrl } from '../../config/public'
 // 帳號（http 模式）：註冊、登入、游客、設定密碼。後端驗證後回一次性憑證，這裡換成 Supabase 登入狀態。
 // 擁有者：A（登入），由 B 的 AI 依 Peter 需求撰寫。
 import { supabase } from '../supabase'
@@ -53,7 +54,7 @@ type ApiJson<T> = { ok: true; data: T } | { ok: false; code?: string; error?: st
 async function post<T>(path: string, body: unknown, token?: string): Promise<T> {
   let res: Response
   try {
-    res = await fetch(path, {
+    res = await fetch(apiUrl(path), {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify(body),
